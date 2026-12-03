@@ -8,9 +8,9 @@ const Header = () => {
     <div className="menu">
       <div className="logo">logo</div>
       <ul>
-        <li>home</li>
-        <li>about</li>
-        <li>contact</li>
+        <li><a href="/Home"> Home</a></li>
+        <li><a href="/About">About</a></li>
+        <li>Contact</li>
       </ul>
     </div>
     
