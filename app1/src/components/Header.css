@@ -1,0 +1,29 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.menu{
+    display: flex;
+    justify-content: space-around;
+    height: 70px;
+    width: 100%;
+    background-color: blueviolet; 
+    align-items:center ;
+    color: white;
+}
+.menu .logo{
+    font-size: 30px;
+    font-weight: bold;
+}
+.menu ul{
+    display: flex;
+    color: white;
+  list-style: none; 
+  align-items: center;
+  text-align: center;
+  gap: 20px;   
+}
+.menu ul li{
+    cursor: pointer;
+      
+}
