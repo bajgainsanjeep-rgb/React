@@ -5,21 +5,23 @@ import './App.css'
 import {BrowserRouter as Router, Routes, Route} from "react-router-dom"
 import Home from "./pages/Home"
 import About from "./pages/About"
-
+import Contact from "./pages/Contact"
+import MyButton from "./components/MyButton"
 function App() {
-  let a = 5;
-  let b = 6;
-  let c = a + b;
+ let Name="Ram"
   return <>
-  <Header/>
+  
+ 
     <Router>
       <Routes>
         <Route path='/' element={<Home/>}/>
-        <Route path='/' element={<About/>}/>
+        <Route path='/about' element={<About/>}/>
+        <Route path='/contact' element={<Contact/>}/>
         </Routes>
     </Router>
+ <MyButton XYZ={Name}/>
     
-  <Footer/>
+  
     
     </>
 }

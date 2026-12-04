@@ -1,9 +1,11 @@
 import React from 'react'
-
+import Header from '../components/Header'
 const About = () => {
   return (
-   
-    <h1>about</h1>
+   <>
+  <Header/>
+    <h1>About</h1>
+    </>
   )
 }
 
