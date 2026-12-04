@@ -1,9 +1,10 @@
 import React from 'react'
 
-const MyButton = ({XYZ}) => {
+const MyButton = ({text,dosomething}) => {
+  
   return (
     <>
-   <h1> my name is {XYZ}</h1>
+   <button onClick={dosomething} >{text}</button>
     </>
   )
 }

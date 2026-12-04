@@ -7,9 +7,21 @@ import Home from "./pages/Home"
 import About from "./pages/About"
 import Contact from "./pages/Contact"
 import MyButton from "./components/MyButton"
+import {useState} from "react"
 function App() {
- let Name="Ram"
-  return <>
+
+ const click1=()=>{
+  alert("click")
+ }
+ const click2=()=>{
+  alert("click me man")
+ }
+ let [Count,setCount]=useState(0)
+ const handleclick=()=>{
+  setCount(Count+1);
+  console.log(Count);
+ }
+return( <>
   
  
     <Router>
@@ -19,10 +31,13 @@ function App() {
         <Route path='/contact' element={<Contact/>}/>
         </Routes>
     </Router>
- <MyButton XYZ={Name}/>
+ <MyButton text="click" dosomething={click1}/>
+ <MyButton text="click me man" dosomething={click2}/>
+ <h1>Count:- {Count}</h1>
+ <button onClick={handleclick}>+</button>
     
   
     
-    </>
+    </>)
 }
 export default App
