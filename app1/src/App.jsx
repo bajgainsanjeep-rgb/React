@@ -7,7 +7,7 @@ import Home from "./pages/Home"
 import About from "./pages/About"
 import Contact from "./pages/Contact"
 import MyButton from "./components/MyButton"
-import {useState} from "react"
+import {useState, useEffect} from "react"
 function App() {
 
  const click1=()=>{
@@ -17,10 +17,25 @@ function App() {
   alert("click me man")
  }
  let [Count,setCount]=useState(0)
+ let [Data,setData]=useState([]);
  const handleclick=()=>{
   setCount(Count+1);
   console.log(Count);
  }
+
+const getdata=async()=>{
+    const res= await fetch("https://jsonplaceholder.typicode.com/users")
+    const data1=await res.json();
+    console.log(data1);
+    setData(data1)
+    
+}
+useEffect(()=>{
+  getdata()
+},[Count])
+
+
+
 return( <>
   
  
