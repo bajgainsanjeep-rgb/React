@@ -7,7 +7,8 @@ import Home from "./pages/Home"
 import About from "./pages/About"
 import Contact from "./pages/Contact"
 import MyButton from "./components/MyButton"
-import {useState, useEffect} from "react"
+import {useState, useEffect, useRef} from "react"
+import MyMemo from "./pages/MyMemo"
 function App() {
 
  const click1=()=>{
@@ -35,7 +36,14 @@ useEffect(()=>{
 },[Count])
 
 
-
+  let inputRef= useRef();
+  const clickhandle=()=>{
+    console.log("clicked");
+  
+  console.log(inputRef.current);
+  console.log("clicked");
+inputRef.current.style.background="red";
+  }
 return( <>
   
  
@@ -44,11 +52,14 @@ return( <>
         <Route path='/' element={<Home/>}/>
         <Route path='/about' element={<About/>}/>
         <Route path='/contact' element={<Contact/>}/>
+        <Route path='/mymemo' element={< MyMemo/>}/>
         </Routes>
     </Router>
  <MyButton text="click" dosomething={click1}/>
  <MyButton text="click me man" dosomething={click2}/>
  <h1>Count:- {Count}</h1>
+  <input type="text" placeholder="enter some text " ref={inputRef} />
+ <button onClick={clickhandle}>clickinput</button>
  <button onClick={handleclick}>+</button>
     
   
