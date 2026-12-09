@@ -44,6 +44,23 @@ useEffect(()=>{
   console.log("clicked");
 inputRef.current.style.background="red";
   }
+
+const [Todos,setTodos]= useState([])
+const fetchtodo= async()=>{
+try{
+  const res = await fetch("https://jsonplaceholder.typicode.com/todos")
+  const data5 =  await res.json();
+  console.log(data5) 
+  setTodos(data5)
+  
+} catch(err){
+  console.log(err);
+}
+}
+useEffect(()=>{
+  fetchtodo();
+},[])
+
 return( <>
   
  
@@ -61,6 +78,28 @@ return( <>
   <input type="text" placeholder="enter some text " ref={inputRef} />
  <button onClick={clickhandle}>clickinput</button>
  <button onClick={handleclick}>+</button>
+ <table>
+<tr>
+  <th>id</th>
+  <th>title</th>
+  <th>completed</th>
+  </tr>
+  <tbody>
+    {
+      Todos.map((t)=>(
+        <tr key={t.id}>
+          <td>{t.id}</td>
+          <td>{t.title}</td>
+          <td>{t.completed ? "true" : "false "}</td>
+          
+          </tr>
+
+      ))
+    }
+  </tbody>
+
+
+ </table>
     
   
     
