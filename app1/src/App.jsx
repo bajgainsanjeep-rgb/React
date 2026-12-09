@@ -9,6 +9,7 @@ import Contact from "./pages/Contact"
 import MyButton from "./components/MyButton"
 import {useState, useEffect, useRef} from "react"
 import MyMemo from "./pages/MyMemo"
+import axios from "axios"
 function App() {
 
  const click1=()=>{
@@ -61,6 +62,17 @@ useEffect(()=>{
   fetchtodo();
 },[])
 
+const [product,setProduct]=useState([])
+
+const fetchproduct= async()=>{
+const res1=await axios.get("https://fakestoreapi.com/products")
+console.log(res1)  
+setProduct(res1.data)
+}
+useEffect(()=>{
+  fetchproduct();
+},[])
+
 return( <>
   
  
@@ -79,11 +91,17 @@ return( <>
  <button onClick={clickhandle}>clickinput</button>
  <button onClick={handleclick}>+</button>
  <table>
+<thead>
+
 <tr>
+
   <th>id</th>
   <th>title</th>
   <th>completed</th>
-  </tr>
+</tr>
+
+</thead>
+  
   <tbody>
     {
       Todos.map((t)=>(
@@ -100,6 +118,25 @@ return( <>
 
 
  </table>
+ <div className="container">
+
+{
+  product.map((data)=>{
+   return(  <div className="card" key={data.id}>
+<img src={data.image} alt="" />
+<div className="card-body">
+  <h1>{data.title}</h1>
+  <p>{data.description}</p>
+  <h3>${data.price}</h3>
+  <button>buy now</button>
+</div>
+
+
+ </div>)
+
+})
+}
+</div>
     
   
     
